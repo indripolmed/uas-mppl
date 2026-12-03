@@ -12,6 +12,7 @@ window.UAS_CONFIG = {
   ],
   "durasiMenit": 45,
   "poinPG": 2,
+  "totalPG": 50,
   "pg": [
     {
       "q": "Dalam Scrum, siapa yang bertanggung jawab mengelola dan mengurutkan prioritas Product Backlog?",
@@ -156,24 +157,24 @@ window.UAS_CONFIG = {
       "poin": 10
     },
     {
-      "judul": "User story dan acceptance criteria (15 poin)",
+      "judul": "User story dan acceptance criteria (10 poin)",
       "q": "Sebuah aplikasi pemesanan katering memiliki fitur: (a) pelanggan memilih menu dan tanggal pengantaran, (b) pelanggan membayar pesanan secara daring. Untuk setiap fitur, tulislah: satu user story dengan format yang benar, dua acceptance criteria yang dapat diuji, dan estimasi story point (skala 1, 2, 3, 5, 8) beserta alasannya.",
-      "poin": 15
+      "poin": 10
     },
     {
-      "judul": "Membaca burndown chart (15 poin)",
+      "judul": "Membaca burndown chart (10 poin)",
       "q": "Sprint 10 hari memiliki total 40 story point. Sisa story point pada akhir hari ke-2, 4, 6, dan 8 berturut-turut adalah 38, 34, 28, dan 20. Garis ideal turun 4 story point per hari.\n(a) Berapa sisa story point ideal pada akhir hari ke-8?\n(b) Berapa selisihnya dengan kondisi aktual dan apa artinya?\n(c) Jika laju kerja tetap, pada hari ke berapa sprint selesai?\n(d) Sebutkan dua tindakan yang dapat dilakukan tim.",
-      "poin": 15
+      "poin": 10
     },
     {
-      "judul": "Analisis risiko dan EMV (15 poin)",
+      "judul": "Analisis risiko dan EMV (10 poin)",
       "q": "Risk register proyek: R1 Server gagal saat demo (peluang 40%, dampak Rp50 juta); R2 Anggota kunci mundur (peluang 20%, dampak Rp80 juta); R3 Perubahan kebutuhan (peluang 60%, dampak Rp10 juta).\n(a) Hitung EMV tiap risiko dan EMV total.\n(b) Urutkan risiko dari prioritas tertinggi.\n(c) Usulkan strategi respons untuk risiko prioritas tertinggi beserta alasannya.\n(d) Berapa cadangan kontingensi yang wajar menurut EMV total?",
-      "poin": 15
+      "poin": 10
     },
     {
-      "judul": "Earned Value Management (15 poin)",
+      "judul": "Earned Value Management (10 poin)",
       "q": "Proyek dengan BAC Rp80 juta. Pada akhir bulan ke-4: PV = Rp40 juta, EV = Rp35 juta, AC = Rp42 juta.\n(a) Hitung SV, CV, SPI, dan CPI.\n(b) Hitung EAC dan VAC.\n(c) Interpretasikan kondisi proyek dan beri satu rekomendasi.",
-      "poin": 15
+      "poin": 10
     }
   ]
 };
