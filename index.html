@@ -214,7 +214,7 @@ function startExam(){
   const draft = JSON.parse(LS.get(KEY()) || '{}');
   const pgHTML = C.pg.map((q,i) => {
     const n = i + 1;
-    return '<div class="q" id="q' + n + '"><div class="no">Soal ' + n + ' <span class="poin">(' + C.poinPG + ' poin)</span></div>' +
+    return '<div class="q" id="q' + n + '"><div class="no">Soal ' + n + ' <span class="poin">(' + (C.totalPG / C.pg.length).toFixed(2).replace('.', ',') + ' poin)</span></div>' +
       '<div class="txt">' + esc(q.q) + '</div>' +
       q.o.map((o,j) => { const L = 'ABCD'[j]; return '<label class="opt" data-q="' + n + '"><input type="radio" name="p' + n + '" value="' + L + '"><b>' + L + '.</b><span>' + esc(o) + '</span></label>'; }).join('') + '</div>';
   }).join('');
@@ -225,7 +225,7 @@ function startExam(){
       '<div class="txt">' + esc(q.q) + '</div><textarea id="ta' + n + '" spellcheck="false" autocomplete="off" placeholder="Ketik jawaban Anda di sini ..."></textarea>' +
       '<div class="meta"><span>Ketik manual; tempel dinonaktifkan</span><span id="wc' + n + '">0 kata</span></div></div>';
   }).join('');
-  $('tagPG').textContent = C.pg.length * C.poinPG + ' poin';
+  $('tagPG').textContent = (C.totalPG || C.pg.length * C.poinPG) + ' poin';
   $('tagEs').textContent = C.essay.reduce((a,b) => a + b.poin, 0) + ' poin';
 
   // pulihkan draf lokal
