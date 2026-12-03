@@ -1,0 +1,22 @@
+name: Ekstrak web UAS
+on:
+  push:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  ekstrak:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Ekstrak zip dan isi URL Apps Script
+        run: |
+          test -f uas-mppl-web.zip || exit 0
+          unzip -o uas-mppl-web.zip
+          sed -i 's|PASTE_URL_WEB_APP_APPS_SCRIPT_DI_SINI|https://script.google.com/macros/s/AKfycbzY-G71xJjFvqvR3g83k-ptY-vrxwamgpfuBbtSADjxl4LkvSTFAx_iY-bxd-Y--4XILQ/exec|' config.js
+          git rm -q uas-mppl-web.zip
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git add -A
+          git commit -m "Ekstrak berkas web UAS dan atur URL Apps Script"
+          git push
