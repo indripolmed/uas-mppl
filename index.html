@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>UAS MPPL · Politeknik Negeri Medan</title>
+<link rel="icon" href="logo.png">
+<style>
+:root{
+  /* Palet diambil dari logo Polmed */
+  --sky:#75C5F0; --sky-soft:#E6F4FC; --sky-line:#BFE2F6;
+  --green:#00923F; --green-dark:#00742F;
+  --purple:#6D609E; --purple-dark:#4A4073; --purple-soft:#EFECF7;
+  --orange:#F0A50C; --yellow:#FADA04;
+  --ink:#1A1614; --muted:#5B5670; --white:#fff; --red:#C0392B;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);background:var(--sky-soft);line-height:1.55;
+  -webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+textarea,input{-webkit-user-select:text;user-select:text}
+.top{background:linear-gradient(90deg,var(--purple-dark),var(--purple));color:#fff;border-bottom:5px solid var(--orange)}
+.top .in{max-width:900px;margin:auto;padding:14px 20px;display:flex;gap:14px;align-items:center}
+.top img{width:54px;height:54px;background:#fff;border-radius:10px;padding:3px}
+.top h1{font-size:18px;margin:0;line-height:1.25}
+.top p{margin:2px 0 0;font-size:13px;opacity:.9}
+main{max-width:900px;margin:0 auto;padding:20px 16px 90px}
+.card{background:#fff;border:1px solid var(--sky-line);border-radius:14px;padding:20px;margin-bottom:16px;box-shadow:0 1px 3px rgba(74,64,115,.08)}
+.card h2{margin:0 0 12px;font-size:17px;color:var(--purple-dark)}
+label{display:block;font-weight:600;font-size:14px;margin:12px 0 4px}
+input[type=text],select,textarea{width:100%;padding:10px 12px;border:1.5px solid var(--sky-line);border-radius:9px;font:inherit;background:#fff;color:var(--ink)}
+input:focus,select:focus,textarea:focus{outline:3px solid rgba(117,197,240,.45);border-color:var(--sky)}
+textarea{min-height:150px;resize:vertical}
+.btn{background:var(--green);color:#fff;border:0;border-radius:10px;padding:12px 22px;font:600 15px inherit;cursor:pointer}
+.btn:hover{background:var(--green-dark)}
+.btn:disabled{background:#9aa;cursor:not-allowed}
+.btn.alt{background:#fff;color:var(--purple-dark);border:1.5px solid var(--purple)}
+.rules{margin:0;padding-left:20px;font-size:14px}
+.rules li{margin:5px 0}
+.notice{background:#FFF7DB;border-left:5px solid var(--orange);padding:10px 14px;border-radius:8px;font-size:14px;margin-top:12px}
+.err{color:var(--red);font-size:14px;margin-top:8px;min-height:1.2em}
+/* header ujian */
+#bar{position:sticky;top:0;z-index:20;background:#fff;border-bottom:3px solid var(--sky);box-shadow:0 2px 8px rgba(74,64,115,.12)}
+#bar .in{max-width:900px;margin:auto;padding:8px 16px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+#who{font-size:13px;color:var(--muted);flex:1;min-width:150px}
+#who b{color:var(--purple-dark)}
+#timer{font:700 22px "Consolas","Courier New",monospace;color:var(--purple-dark);background:var(--purple-soft);padding:4px 14px;border-radius:9px}
+#timer.warn{background:#FFF1CC;color:#9A6500}
+#timer.crit{background:#FBE0DC;color:var(--red);animation:blink 1s infinite}
+@keyframes blink{50%{opacity:.55}}
+#prog{height:5px;background:var(--sky-line)}
+#prog i{display:block;height:100%;width:0;background:var(--green);transition:width .3s}
+.sec{display:flex;align-items:center;gap:10px;margin:26px 0 12px;color:var(--purple-dark)}
+.sec h2{margin:0;font-size:18px}
+.sec span{background:var(--orange);color:#fff;font-weight:700;border-radius:20px;padding:2px 12px;font-size:13px}
+.q{background:#fff;border:1px solid var(--sky-line);border-left:5px solid var(--sky);border-radius:12px;padding:16px 18px;margin-bottom:12px}
+.q.done{border-left-color:var(--green)}
+.q .no{font-weight:700;color:var(--purple-dark)}
+.q .txt{margin:4px 0 10px;white-space:pre-line}
+.opt{display:flex;gap:10px;align-items:flex-start;padding:9px 12px;margin:6px 0;border:1.5px solid var(--sky-line);border-radius:9px;cursor:pointer}
+.opt:hover{background:var(--sky-soft)}
+.opt input{margin-top:5px;accent-color:var(--green)}
+.opt.sel{background:#E5F6EC;border-color:var(--green)}
+.opt b{color:var(--purple-dark);min-width:18px}
+.meta{display:flex;justify-content:space-between;font-size:12.5px;color:var(--muted);margin-top:4px}
+.poin{font-size:12.5px;color:var(--muted);font-weight:600}
+.foot{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:3px solid var(--sky);padding:10px 16px;z-index:20}
+.foot .in{max-width:900px;margin:auto;display:flex;align-items:center;gap:12px;justify-content:space-between}
+#count{font-size:14px;color:var(--muted)}
+.modal{position:fixed;inset:0;background:rgba(26,22,20,.55);display:none;align-items:center;justify-content:center;z-index:50;padding:16px}
+.modal.on{display:flex}
+.box{background:#fff;border-radius:16px;padding:24px;max-width:430px;width:100%;border-top:6px solid var(--orange)}
+.box h3{margin:0 0 8px;color:var(--purple-dark)}
+.box .row{display:flex;gap:10px;justify-content:flex-end;margin-top:16px}
+.center{text-align:center}
+.big{font-size:54px;line-height:1}
+#wm{position:fixed;inset:0;pointer-events:none;z-index:10;opacity:.07;display:none}
+@media print{body{display:none!important}}
+@media(max-width:560px){#timer{font-size:19px}.top h1{font-size:16px}}
+</style>
+</head>
+<body oncontextmenu="return false">
+
+<header class="top"><div class="in">
+  <img src="logo.png" alt="Logo Politeknik Negeri Medan">
+  <div><h1 id="hJudul">Ujian Akhir Semester</h1><p id="hSub"></p></div>
+</div></header>
+
+<!-- ============ LAYAR 1: IDENTITAS ============ -->
+<main id="vLogin">
+  <div class="card">
+    <h2>Ketentuan Ujian</h2>
+    <ul class="rules" id="rules"></ul>
+    <div class="notice">Waktu dihitung oleh server sejak tombol <b>Mulai Ujian</b> ditekan. Menyegarkan halaman atau menutup tab <b>tidak</b> menghentikan waktu.</div>
+  </div>
+  <div class="card">
+    <h2>Identitas Mahasiswa</h2>
+    <label for="nama">Nama lengkap</label>
+    <input type="text" id="nama" autocomplete="off" placeholder="Sesuai SIANAKDARA">
+    <label for="nim">NIM</label>
+    <input type="text" id="nim" inputmode="numeric" autocomplete="off" placeholder="Contoh: 2205181001">
+    <label for="kelas">Kelas</label>
+    <select id="kelas"></select>
+    <div class="err" id="loginErr"></div>
+    <p style="margin:14px 0 0"><button class="btn" id="btnMulai">Mulai Ujian</button></p>
+  </div>
+</main>
+
+<!-- ============ LAYAR 2: UJIAN ============ -->
+<div id="vExam" style="display:none">
+  <div id="bar">
+    <div class="in"><div id="who"></div><div id="timer">45:00</div></div>
+    <div id="prog"><i></i></div>
+  </div>
+  <main>
+    <div class="sec"><h2>Bagian I · Pilihan Ganda</h2><span id="tagPG"></span></div>
+    <div id="listPG"></div>
+    <div class="sec"><h2>Bagian II · Essay</h2><span id="tagEs"></span></div>
+    <div class="notice" style="margin:0 0 12px">Jawaban essay harus diketik sendiri. Fitur tempel (paste) dinonaktifkan.</div>
+    <div id="listEs"></div>
+  </main>
+  <div class="foot"><div class="in"><span id="count"></span><button class="btn" id="btnKirim">Kumpulkan Jawaban</button></div></div>
+</div>
+
+<!-- ============ LAYAR 3: SELESAI ============ -->
+<main id="vDone" style="display:none">
+  <div class="card center">
+    <div class="big">✅</div>
+    <h2 style="margin-top:10px" id="doneTitle">Jawaban Anda sudah tercatat</h2>
+    <p id="doneMsg" style="margin:6px 0 0"></p>
+    <p style="font-size:13px;color:var(--muted)">Simpan tangkapan layar ini sebagai bukti. Anda boleh menutup halaman.</p>
+  </div>
+</main>
+
+<!-- modal -->
+<div class="modal" id="mConfirm"><div class="box">
+  <h3>Kumpulkan jawaban?</h3>
+  <p id="confirmText" style="margin:0"></p>
+  <div class="row"><button class="btn alt" id="cNo">Kembali</button><button class="btn" id="cYes">Ya, kumpulkan</button></div>
+</div></div>
+<div class="modal" id="mInfo"><div class="box">
+  <h3 id="iTitle"></h3><p id="iText" style="margin:0"></p>
+  <div class="row"><button class="btn" id="iOk">Mengerti</button></div>
+</div></div>
+<canvas id="wm"></canvas>
+
+<script src="config.js"></script>
+<script src="soal.js"></script>
+<script>
+(function(){
+'use strict';
+const C = window.UAS_CONFIG, S = window.APP_CONFIG || {};
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"]/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));
+const LS = {get(k){try{return localStorage.getItem(k)}catch(e){return null}}, set(k,v){try{localStorage.setItem(k,v)}catch(e){}}, del(k){try{localStorage.removeItem(k)}catch(e){}}};
+
+/* ---------- isi teks statis ---------- */
+$('hJudul').textContent = C.judul;
+$('hSub').textContent = C.mk + ' (' + C.kode + ') · ' + C.prodi + ' · Politeknik Negeri Medan';
+$('rules').innerHTML = [
+  'Waktu pengerjaan <b>' + C.durasiMenit + ' menit</b>; jawaban dikirim otomatis saat waktu habis.',
+  'Terdiri dari <b>' + C.pg.length + ' soal pilihan ganda</b> dan <b>' + C.essay.length + ' soal essay</b>.',
+  'Kerjakan sendiri. Dilarang bekerja sama atau memakai AI.',
+  'Teks soal tidak dapat disalin dan jawaban essay tidak dapat ditempel.',
+  'Berpindah tab atau jendela dicatat dan dilaporkan kepada dosen.',
+  'Setiap NIM hanya dapat mengumpulkan <b>satu kali</b>.'
+].map(t => '<li>' + t + '</li>').join('');
+$('kelas').innerHTML = '<option value="">Pilih kelas</option>' + C.kelas.map(k => '<option>' + esc(k) + '</option>').join('');
+
+/* ---------- state ---------- */
+const DUR = C.durasiMenit * 60 * 1000;
+let st = { nama:'', nim:'', kelas:'', endAt:0, offset:0, pelanggaran:0, submitted:false, sending:false };
+let tick = null;
+const KEY = () => 'uas_' + C.kode + '_' + st.nim;
+
+/* ---------- panggilan ke Apps Script ---------- */
+async function api(payload){
+  if(!S.scriptURL || S.scriptURL.indexOf('PASTE') === 0) throw new Error('config');
+  const ctl = new AbortController(); const to = setTimeout(() => ctl.abort(), 20000);
+  try{
+    const r = await fetch(S.scriptURL, { method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, body: JSON.stringify(payload), signal: ctl.signal });
+    return await r.json();
+  } finally { clearTimeout(to); }
+}
+
+/* ---------- layar login ---------- */
+$('btnMulai').onclick = async () => {
+  const nama = $('nama').value.trim(), nim = $('nim').value.trim(), kelas = $('kelas').value;
+  const err = $('loginErr'); err.textContent = '';
+  if(nama.length < 3) return err.textContent = 'Isi nama lengkap.';
+  if(!/^\d{6,15}$/.test(nim)) return err.textContent = 'NIM harus berupa angka (6 sampai 15 digit).';
+  if(!kelas) return err.textContent = 'Pilih kelas.';
+  st.nama = nama; st.nim = nim; st.kelas = kelas;
+  const b = $('btnMulai'); b.disabled = true; b.textContent = 'Menghubungkan ...';
+  try{
+    const r = await api({ action:'start', nama, nim, kelas });
+    if(!r || !r.ok){ err.textContent = (r && r.pesan) || 'Gagal memulai ujian.'; return; }
+    if(r.sudahKumpul){ finish('Anda sudah mengumpulkan', 'NIM ' + nim + ' sudah tercatat mengumpulkan jawaban.'); return; }
+    st.offset = r.serverNow - Date.now();
+    st.endAt = r.startMs + DUR;
+    startExam(r.sisaDraf || null);
+  }catch(e){
+    err.textContent = e.message === 'config'
+      ? 'Aplikasi belum dikonfigurasi (scriptURL pada config.js belum diisi).'
+      : 'Tidak dapat terhubung ke server. Periksa koneksi lalu coba lagi.';
+  }finally{ b.disabled = false; b.textContent = 'Mulai Ujian'; }
+};
+
+/* ---------- layar ujian ---------- */
+function startExam(){
+  $('vLogin').style.display = 'none'; $('vExam').style.display = 'block'; $('hSub').textContent = C.mk + ' (' + C.kode + ')';
+  $('who').innerHTML = '<b>' + esc(st.nama) + '</b> · ' + esc(st.nim) + ' · ' + esc(st.kelas);
+  const draft = JSON.parse(LS.get(KEY()) || '{}');
+  const pgHTML = C.pg.map((q,i) => {
+    const n = i + 1;
+    return '<div class="q" id="q' + n + '"><div class="no">Soal ' + n + ' <span class="poin">(' + C.poinPG + ' poin)</span></div>' +
+      '<div class="txt">' + esc(q.q) + '</div>' +
+      q.o.map((o,j) => { const L = 'ABCD'[j]; return '<label class="opt" data-q="' + n + '"><input type="radio" name="p' + n + '" value="' + L + '"><b>' + L + '.</b><span>' + esc(o) + '</span></label>'; }).join('') + '</div>';
+  }).join('');
+  $('listPG').innerHTML = pgHTML;
+  $('listEs').innerHTML = C.essay.map((q,i) => {
+    const n = i + 1;
+    return '<div class="q" id="e' + n + '"><div class="no">Essay ' + n + ' · ' + esc(q.judul.replace(/\s*\(\d+ poin\)/,'')) + ' <span class="poin">(' + q.poin + ' poin)</span></div>' +
+      '<div class="txt">' + esc(q.q) + '</div><textarea id="ta' + n + '" spellcheck="false" autocomplete="off" placeholder="Ketik jawaban Anda di sini ..."></textarea>' +
+      '<div class="meta"><span>Ketik manual; tempel dinonaktifkan</span><span id="wc' + n + '">0 kata</span></div></div>';
+  }).join('');
+  $('tagPG').textContent = C.pg.length * C.poinPG + ' poin';
+  $('tagEs').textContent = C.essay.reduce((a,b) => a + b.poin, 0) + ' poin';
+
+  // pulihkan draf lokal
+  (draft.pg || []).forEach((v,i) => { if(v){ const r = document.querySelector('input[name=p' + (i+1) + '][value=' + v + ']'); if(r) r.checked = true; } });
+  (draft.es || []).forEach((v,i) => { const t = $('ta' + (i+1)); if(t && v) t.value = v; });
+  st.pelanggaran = draft.pel || 0;
+
+  document.querySelectorAll('.opt input').forEach(r => r.addEventListener('change', onChange));
+  C.essay.forEach((_,i) => { const t = $('ta' + (i+1)); t.addEventListener('input', onChange); lockPaste(t); });
+  onChange();
+  tick = setInterval(onTick, 500); onTick();
+  watchFocus();
+  watermark();
+  window.scrollTo(0,0);
+}
+
+function collect(){
+  const pg = C.pg.map((_,i) => { const r = document.querySelector('input[name=p' + (i+1) + ']:checked'); return r ? r.value : ''; });
+  const es = C.essay.map((_,i) => $('ta' + (i+1)).value);
+  return { pg, es };
+}
+function onChange(){
+  const a = collect();
+  document.querySelectorAll('.opt').forEach(l => l.classList.toggle('sel', l.querySelector('input').checked));
+  a.pg.forEach((v,i) => $('q' + (i+1)).classList.toggle('done', !!v));
+  a.es.forEach((v,i) => { $('e' + (i+1)).classList.toggle('done', v.trim().length > 20); $('wc' + (i+1)).textContent = (v.trim() ? v.trim().split(/\s+/).length : 0) + ' kata'; });
+  const nPG = a.pg.filter(Boolean).length, nEs = a.es.filter(v => v.trim().length > 20).length;
+  $('count').textContent = 'PG ' + nPG + '/' + C.pg.length + ' · Essay ' + nEs + '/' + C.essay.length;
+  LS.set(KEY(), JSON.stringify({ pg:a.pg, es:a.es, pel:st.pelanggaran }));
+}
+
+/* ---------- timer ---------- */
+function onTick(){
+  if(st.submitted) return;
+  const left = st.endAt - (Date.now() + st.offset);
+  const s = Math.max(0, Math.ceil(left / 1000));
+  const mm = String(Math.floor(s / 60)).padStart(2,'0'), ss = String(s % 60).padStart(2,'0');
+  const t = $('timer'); t.textContent = mm + ':' + ss;
+  t.className = s <= 60 ? 'crit' : s <= 300 ? 'warn' : '';
+  $('prog').firstElementChild.style.width = (100 - s * 1000 / DUR * 100) + '%';
+  if(s <= 0) submit(true);
+}
+
+/* ---------- kirim ---------- */
+$('btnKirim').onclick = () => {
+  const a = collect();
+  const kosongPG = a.pg.filter(v => !v).length, kosongEs = a.es.filter(v => v.trim().length <= 20).length;
+  let t = 'Setelah dikumpulkan, jawaban tidak dapat diubah.';
+  if(kosongPG || kosongEs) t = 'Masih ada <b>' + kosongPG + ' soal PG</b> dan <b>' + kosongEs + ' essay</b> yang belum terjawab. ' + t;
+  $('confirmText').innerHTML = t; $('mConfirm').classList.add('on');
+};
+$('cNo').onclick = () => $('mConfirm').classList.remove('on');
+$('cYes').onclick = () => { $('mConfirm').classList.remove('on'); submit(false); };
+
+async function submit(auto){
+  if(st.submitted || st.sending) return;
+  st.sending = true;
+  const a = collect();
+  $('btnKirim').disabled = true; $('btnKirim').textContent = 'Mengirim ...';
+  const payload = { action:'submit', nama:st.nama, nim:st.nim, kelas:st.kelas, pg:a.pg, es:a.es, pelanggaran:st.pelanggaran, otomatis:!!auto };
+  for(let i = 0; i < 4; i++){
+    try{
+      const r = await api(payload);
+      if(r && r.ok){ st.submitted = true; clearInterval(tick); LS.del(KEY()); finish(auto ? 'Waktu habis, jawaban terkirim otomatis' : 'Jawaban Anda sudah tercatat', 'Dikirim ' + new Date().toLocaleString('id-ID') + ' · NIM ' + st.nim + (r.terlambat ? ' · tercatat terlambat' : '')); return; }
+      if(r && r.pesan){ info('Tidak dapat mengirim', r.pesan); break; }
+    }catch(e){ await new Promise(res => setTimeout(res, 1500 * (i + 1))); }
+  }
+  st.sending = false; $('btnKirim').disabled = false; $('btnKirim').textContent = 'Kumpulkan Jawaban';
+  info('Pengiriman gagal', 'Koneksi bermasalah. Jawaban tersimpan di perangkat ini. Periksa internet lalu tekan Kumpulkan Jawaban lagi.');
+}
+function finish(title, msg){
+  $('vLogin').style.display = 'none'; $('vExam').style.display = 'none'; $('vDone').style.display = 'block';
+  $('doneTitle').textContent = title; $('doneMsg').textContent = msg; $('wm').style.display = 'none'; window.scrollTo(0,0);
+}
+function info(t, m){ $('iTitle').textContent = t; $('iText').textContent = m; $('mInfo').classList.add('on'); }
+$('iOk').onclick = () => $('mInfo').classList.remove('on');
+
+/* ---------- proteksi: soal tidak bisa disalin, essay tidak bisa ditempel ---------- */
+const inField = e => e.target && e.target.closest && e.target.closest('textarea,input[type=text]');
+['copy','cut','dragstart','selectstart'].forEach(ev => document.addEventListener(ev, e => { if(!inField(e)) e.preventDefault(); }));
+document.addEventListener('keydown', e => {
+  const k = (e.key || '').toLowerCase(), ctrl = e.ctrlKey || e.metaKey;
+  if(e.key === 'F12' || (ctrl && e.shiftKey && 'ijc'.includes(k)) || (ctrl && 'usp'.includes(k))) { e.preventDefault(); return; }
+  if(ctrl && (k === 'c' || k === 'x' || k === 'a') && !inField(e)) e.preventDefault();
+});
+function lockPaste(t){
+  const stop = e => { e.preventDefault(); toast(); };
+  ['paste','drop'].forEach(ev => t.addEventListener(ev, stop));
+  t.addEventListener('beforeinput', e => { if(['insertFromPaste','insertFromDrop','insertFromYank','insertReplacementText'].includes(e.inputType)) stop(e); });
+  t.addEventListener('keydown', e => {
+    const k = (e.key || '').toLowerCase();
+    if(((e.ctrlKey || e.metaKey) && k === 'v') || (e.shiftKey && e.key === 'Insert')) stop(e);
+  });
+  t.addEventListener('contextmenu', e => e.preventDefault());
+  // jaga-jaga (mis. papan ketik virtual): lonjakan teks besar dalam satu input dianggap tempel
+  let prev = t.value;
+  t.addEventListener('input', () => { if(t.value.length - prev.length > 40){ t.value = prev; toast(); } prev = t.value; });
+}
+let toastT = null;
+function toast(){
+  st.pelanggaran++; onChange();
+  info('Tempel dinonaktifkan', 'Jawaban essay harus diketik sendiri. Percobaan ini dicatat.');
+}
+
+/* ---------- catat berpindah tab / jendela ---------- */
+function watchFocus(){
+  let last = 0;
+  const hit = () => { if(st.submitted || Date.now() - last < 1500) return; last = Date.now(); st.pelanggaran++; onChange(); info('Peringatan', 'Anda meninggalkan halaman ujian. Kejadian ini dicatat dan dilaporkan kepada dosen.'); };
+  document.addEventListener('visibilitychange', () => { if(document.hidden) hit(); });
+  window.addEventListener('blur', () => { if(!document.hidden) hit(); });
+}
+
+/* ---------- watermark nama + NIM (menyulitkan tangkapan layar) ---------- */
+function watermark(){
+  const c = $('wm'); c.width = innerWidth; c.height = innerHeight; c.style.display = 'block';
+  const g = c.getContext('2d'); g.fillStyle = '#4A4073'; g.font = '600 15px Segoe UI, Arial'; g.rotate(-0.4);
+  const txt = st.nama + ' · ' + st.nim;
+  for(let y = -100; y < c.height + 400; y += 90) for(let x = -300; x < c.width + 300; x += 300) g.fillText(txt, x + (y % 180 ? 120 : 0), y);
+}
+addEventListener('resize', () => { if($('vExam').style.display !== 'none') watermark(); });
+
+/* ---------- cegah menutup tab tanpa sengaja ---------- */
+addEventListener('beforeunload', e => { if($('vExam').style.display !== 'none' && !st.submitted){ e.preventDefault(); e.returnValue = ''; } });
+})();
+</script>
+</body>
+</html>
