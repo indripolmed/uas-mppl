@@ -10,7 +10,7 @@ window.UAS_CONFIG = {
     "TRPL-7B",
     "TRPL-7D"
   ],
-  "durasiMenit": 45,
+  "durasiMenit": 60,
   "poinPG": 2,
   "totalPG": 50,
   "pg": [
